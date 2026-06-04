@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casuistica SSMO 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#003366;--blue:#005fa3;--accent:#e67e00;--green:#27ae60;--red:#dc3545;--teal:#0d9488;--purple:#7c3aed;--bg:#0a0e1a;--card:#111827;--border:#1e293b;--text:#e2e8f0;--muted:#64748b}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px 16px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 25% 20%,rgba(0,51,102,.18) 0%,transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(230,126,0,.07) 0%,transparent 55%);pointer-events:none;z-index:0}
+.wrap{max-width:920px;margin:0 auto;position:relative;z-index:1}
+header{text-align:center;margin-bottom:22px}
+.logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
+.av{width:42px;height:42px;background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
+h1{font-size:21px;font-weight:700;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:11px;color:var(--muted);margin-top:2px}
+.panel{background:rgba(17,24,39,.88);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.ptitle{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:12px}
+/* Semanas */
+.msec{margin-bottom:9px}
+.mlbl{font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.wrow{display:flex;gap:4px;flex-wrap:wrap}
+.wbtn{padding:5px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);cursor:pointer;font-size:10px;text-align:center;line-height:1.3;flex:1;min-width:60px;max-width:100px;transition:all .16s}
+.wbtn:hover{border-color:var(--blue);background:rgba(0,95,163,.15);transform:translateY(-1px)}
+.wbtn.sel{background:linear-gradient(135deg,var(--navy),var(--blue));border-color:var(--blue);color:#fff;font-weight:700;box-shadow:0 3px 12px rgba(0,51,102,.35)}
+.wbtn.cur{border-color:var(--accent);box-shadow:0 0 6px rgba(230,126,0,.25)}
+.wn{font-weight:700;font-size:11px;display:block}
+.wd{font-size:8px;color:var(--muted);display:block;margin-top:1px}
+.wbtn.sel .wd{color:rgba(255,255,255,.6)}
+/* Botones principales */
+.btn-all{width:100%;padding:12px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:Arial,sans-serif;margin-top:14px}
+.btn-all:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,51,102,.4)}
+.btn-all:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+/* Hospitales */
+.hosp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hcard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+.hname{font-size:11px;color:var(--text);font-weight:700;line-height:1.3;margin-bottom:8px}
+.hbtns{display:flex;gap:5px;flex-wrap:wrap}
+.hbtn{flex:1;min-width:0;padding:5px 6px;border:none;border-radius:5px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;transition:all .16s;font-family:Arial,sans-serif;white-space:nowrap;text-align:center}
+.hbtn:hover{transform:translateY(-1px);filter:brightness(1.15)}
+.hbtn:disabled{opacity:.35;cursor:not-allowed;transform:none;filter:none}
+.hbtn-sem{background:var(--navy)}
+.hbtn-26{background:var(--teal)}
+.hbtn-2526{background:var(--purple)}
+/* Reportes acumulados globales */
+.rep-row{display:flex;gap:8px;margin-top:10px}
+.rep-btn{flex:1;padding:11px;border:none;border-radius:9px;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .2s;font-family:Arial,sans-serif;line-height:1.4}
+.rep-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.rep-btn-26{background:linear-gradient(135deg,var(--teal),#0f766e)}
+.rep-btn-2526{background:linear-gradient(135deg,var(--purple),#6d28d9)}
+/* Status y log */
+.status{margin-top:10px;padding:11px;border-radius:8px;font-size:11px;font-family:'Courier New',monospace;display:none;line-height:1.5}
+.status.loading{display:block;background:rgba(0,95,163,.1);border:1px solid rgba(0,95,163,.3);color:#7dd3fc}
+.status.ok{display:block;background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.3);color:#86efac}
+.status.err{display:block;background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#fca5a5}
+.log{margin-top:8px;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:9px;max-height:110px;overflow-y:auto;font-size:10px;font-family:'Courier New',monospace;color:var(--muted);display:none}
+.log.on{display:block}
+.le{padding:2px 0;border-bottom:1px solid rgba(30,41,59,.4)}
+.le:last-child{border:none}
+.lt{color:var(--accent);margin-right:5px}
+.lok .lm{color:#86efac}
+.lerr .lm{color:#fca5a5}
+/* Links */
+.lkgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.lkcard{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:9px 11px}
+.lklbl{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:2px}
+.lkval{font-size:11.5px;font-weight:500}
+.lkval a{color:var(--blue);text-decoration:none}
+.lkval a:hover{text-decoration:underline}
+footer{text-align:center;margin-top:20px;font-size:10px;color:var(--muted)}
+@media(max-width:580px){.hosp-grid{grid-template-columns:1fr}.wbtn{min-width:54px;max-width:none;flex:0 0 calc(25% - 3px)}.lkgrid{grid-template-columns:1fr}.rep-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="av">BS</div>
+      <div><h1>Casuistica SSMO</h1><div class="sub">Panel de Envio y Reportes — 2026</div></div>
+    </div>
+  </header>
+
+  <!-- SEMANAS -->
+  <div class="panel">
+    <div class="ptitle">Semana ISO 2026 — Seleccionar y Enviar todos (11 correos)</div>
+    <div id="cal"></div>
+    <button class="btn-all" id="btnAll" disabled onclick="enviarTodos()">Selecciona una semana</button>
+    <div class="status" id="stAll"></div>
+    <div class="log" id="logAll"></div>
+  </div>
+
+  <!-- REPORTES ACUMULADOS RED COMPLETA -->
+  <div class="panel">
+    <div class="ptitle">Reportes acumulados — Red SSMO completa</div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Genera 1 correo con el resumen acumulado de toda la red hasta la semana mas reciente del Excel.</p>
+    <div class="rep-row">
+      <button class="rep-btn rep-btn-26" onclick="enviarReporte('solo2026','')">
+        📊 Solo 2026 a la fecha<br><span style="font-size:9.5px;font-weight:400;opacity:.85">Ingresos, mecanismos y tendencias del ano actual</span>
+      </button>
+      <button class="rep-btn rep-btn-2526" onclick="enviarReporte('comparado','')">
+        📈 2025 vs 2026 a la fecha<br><span style="font-size:9.5px;font-weight:400;opacity:.85">Comparativa interanual acumulada con variacion</span>
+      </button>
+    </div>
+    <div class="status" id="stRep"></div>
+  </div>
+
+  <!-- HOSPITALES INDIVIDUALES -->
+  <div class="panel">
+    <div class="ptitle">Envio individual por hospital</div>
+    <p style="font-size:10px;color:var(--muted);margin-bottom:10px">
+      <span style="background:rgba(0,95,163,.3);padding:2px 7px;border-radius:4px;margin-right:4px">Semana</span> requiere seleccionar semana arriba &nbsp;|&nbsp;
+      <span style="background:rgba(13,148,136,.3);padding:2px 7px;border-radius:4px;margin-right:4px">2026</span> y
+      <span style="background:rgba(124,58,237,.3);padding:2px 7px;border-radius:4px">2025vs26</span> no requieren semana
+    </p>
+    <div class="hosp-grid" id="hospGrid"></div>
+    <div class="status" id="stHosp"></div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="panel">
+    <div class="ptitle">Links rapidos</div>
+    <div class="lkgrid">
+      <div class="lkcard"><div class="lklbl">Workflow n8n</div><div class="lkval"><a href="https://null2311.app.n8n.cloud/workflow/OOVXUK1JRLah8S2E" target="_blank">Abrir editor</a></div></div>
+      <div class="lkcard"><div class="lklbl">Excel Accidentes</div><div class="lkval"><a href="https://drive.google.com/drive/folders/1Sn2sbUr_dziboGXHLkJFHCXyqypUeL5A" target="_blank">AutomacionACHS</a></div></div>
+      <div class="lkcard"><div class="lklbl">Archivo Plano</div><div class="lkval"><a href="https://drive.google.com/drive/folders/13QCwWKAN98qGCFg4Ifla0gcqeafQ1kHk" target="_blank">SSMO_Datos</a></div></div>
+      <div class="lkcard"><div class="lklbl">Destino correos</div><div class="lkval">bmsandovalp@achs.cl</div></div>
+    </div>
+  </div>
+
+  <footer>Branco Sandoval Palma &mdash; ACHS &mdash; Experto en Prevencion<br>11 correos semana completa &bull; 1 correo por hospital individual &bull; ~35 seg</footer>
+</div>
+
+<script>
+const WH = 'https://null2311.app.n8n.cloud/webhook/enviar-casuistica';
+let semSel = null;
+
+const SEMANAS = [
+  [1,'29/12','04/01',0],[2,'05/01','11/01',0],[3,'12/01','18/01',0],[4,'19/01','25/01',0],
+  [5,'26/01','01/02',1],[6,'02/02','08/02',1],[7,'09/02','15/02',1],[8,'16/02','22/02',1],[9,'23/02','01/03',1],
+  [10,'02/03','08/03',2],[11,'09/03','15/03',2],[12,'16/03','22/03',2],[13,'23/03','29/03',2],
+  [14,'30/03','05/04',3],[15,'06/04','12/04',3],[16,'13/04','19/04',3],[17,'20/04','26/04',3],
+  [18,'27/04','03/05',4],[19,'04/05','10/05',4],[20,'11/05','17/05',4],[21,'18/05','24/05',4],[22,'25/05','31/05',4],
+  [23,'01/06','07/06',5],[24,'08/06','14/06',5],[25,'15/06','21/06',5],[26,'22/06','28/06',5],
+  [27,'29/06','05/07',6],[28,'06/07','12/07',6],[29,'13/07','19/07',6],[30,'20/07','26/07',6],[31,'27/07','02/08',6],
+  [32,'03/08','09/08',7],[33,'10/08','16/08',7],[34,'17/08','23/08',7],[35,'24/08','30/08',7],
+  [36,'31/08','06/09',8],[37,'07/09','13/09',8],[38,'14/09','20/09',8],[39,'21/09','27/09',8],
+  [40,'28/09','04/10',9],[41,'05/10','11/10',9],[42,'12/10','18/10',9],[43,'19/10','25/10',9],
+  [44,'26/10','01/11',10],[45,'02/11','08/11',10],[46,'09/11','15/11',10],[47,'16/11','22/11',10],[48,'23/11','29/11',10],
+  [49,'30/11','06/12',11],[50,'07/12','13/12',11],[51,'14/12','20/12',11],[52,'21/12','27/12',11],[53,'28/12','03/01',11]
+];
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const HOSP = [
+  {bp:'2000294182',nombre:'Hospital del Salvador'},
+  {bp:'2000294183',nombre:'Hosp. Luis Calvo Mackenna'},
+  {bp:'2000294184',nombre:'Inst. Neurocirugia'},
+  {bp:'2000294185',nombre:'Inst. Nacional del Torax'},
+  {bp:'2000294186',nombre:'Inst. Nac. Geriatria'},
+  {bp:'2000294187',nombre:'INRPAC'},
+  {bp:'2000294188',nombre:'Hosp. Tisne Brousse'},
+  {bp:'2000294189',nombre:'Hospital Hanga Roa'},
+  {bp:'2000574070',nombre:'Dir. SSMO Oriente'},
+  {bp:'2000906772',nombre:'Hosp. Metropolitano'}
+];
+
+function getCW(){const n=new Date(),t=new Date(n.valueOf());t.setDate(t.getDate()+3-(t.getDay()+6)%7);const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/86400000-3+(w1.getDay()+6)%7)/7);}
+
+function initCal(){
+  const cal=document.getElementById('cal'),cw=getCW();
+  let cm=-1,sec,row;
+  SEMANAS.forEach(([w,s,e,m])=>{
+    if(m!==cm){cm=m;sec=document.createElement('div');sec.className='msec';const l=document.createElement('div');l.className='mlbl';l.textContent=MESES[m];sec.appendChild(l);row=document.createElement('div');row.className='wrow';sec.appendChild(row);cal.appendChild(sec);}
+    const b=document.createElement('div');b.className='wbtn'+(w===cw?' cur':'');
+    b.innerHTML='<span class="wn">S'+w+'</span><span class="wd">'+s+' - '+e+'</span>';
+    b.onclick=()=>selSem(w,b);row.appendChild(b);
+  });
+  const pw=cw-1;
+  if(pw>0)document.querySelectorAll('.wbtn').forEach(b=>{if(b.querySelector('.wn').textContent==='S'+pw)selSem(pw,b);});
+}
+
+function selSem(w,el){
+  document.querySelectorAll('.wbtn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');semSel=w;
+  const sk=SEMANAS.find(x=>x[0]===w);
+  const btn=document.getElementById('btnAll');
+  btn.disabled=false;
+  btn.textContent='Enviar todos — Semana '+w+' ('+sk[1]+' - '+sk[2]+')';
+  document.querySelectorAll('.hbtn-sem').forEach(b=>b.disabled=false);
+}
+
+function initHosp(){
+  const grid=document.getElementById('hospGrid');
+  HOSP.forEach(h=>{
+    const card=document.createElement('div');card.className='hcard';
+    const nm=document.createElement('div');nm.className='hname';nm.textContent=h.nombre;
+    const btns=document.createElement('div');btns.className='hbtns';
+
+    // Boton semana individual
+    const bSem=document.createElement('button');bSem.className='hbtn hbtn-sem';bSem.textContent='Semana';bSem.disabled=true;bSem.title='Enviar correo de la semana seleccionada';
+    bSem.onclick=()=>enviarHosp(h.bp,h.nombre,bSem,'semana');
+
+    // Boton acumulado 2026
+    const b26=document.createElement('button');b26.className='hbtn hbtn-26';b26.textContent='2026';b26.title='Reporte acumulado 2026 a la fecha';
+    b26.onclick=()=>enviarHosp(h.bp,h.nombre,b26,'solo2026');
+
+    // Boton acumulado 2025 vs 2026
+    const b2526=document.createElement('button');b2526.className='hbtn hbtn-2526';b2526.textContent='25vs26';b2526.title='Reporte comparativo 2025 vs 2026 a la fecha';
+    b2526.onclick=()=>enviarHosp(h.bp,h.nombre,b2526,'comparado');
+
+    btns.appendChild(bSem);btns.appendChild(b26);btns.appendChild(b2526);
+    card.appendChild(nm);card.appendChild(btns);
+    grid.appendChild(card);
+  });
+}
+
+function addLog(msg,type){
+  const log=document.getElementById('logAll');log.classList.add('on');
+  const t=new Date().toLocaleTimeString('es-CL');
+  log.innerHTML+='<div class="le '+type+'"><span class="lt">'+t+'</span><span class="lm">'+msg+'</span></div>';
+  log.scrollTop=log.scrollHeight;
+}
+
+function setStatus(id,cls,msg){const el=document.getElementById(id);el.className='status '+cls;el.textContent=msg;}
+
+async function enviarTodos(){
+  if(!semSel)return;
+  const btn=document.getElementById('btnAll');
+  const sk=SEMANAS.find(x=>x[0]===semSel);
+  btn.disabled=true;btn.textContent='Enviando...';
+  setStatus('stAll','loading','Procesando semana '+semSel+'... ~35s');
+  addLog('Webhook semana '+semSel,'lok');
+  try{
+    const t0=Date.now(),r=await fetch(WH+'?semana='+semSel);
+    const el=((Date.now()-t0)/1000).toFixed(1);
+    if(r.ok){setStatus('stAll','ok','Listo en '+el+'s — 11 correos enviados.');addLog('OK '+el+'s','lok');}
+    else{const et=await r.text();setStatus('stAll','err','Error '+r.status+': '+et.slice(0,150));addLog('Error '+r.status,'lerr');}
+  }catch(e){setStatus('stAll','err','Error: '+e.message+'. Verifica que el workflow este publicado.');addLog(e.message,'lerr');}
+  btn.disabled=false;
+  btn.textContent='Enviar todos — Semana '+semSel+' ('+sk[1]+' - '+sk[2]+')';
+}
+
+async function enviarHosp(bp,nombre,btn,tipo){
+  if(tipo==='semana'&&!semSel){alert('Selecciona primero una semana arriba.');return;}
+  const origTxt=btn.textContent;btn.disabled=true;btn.textContent='...';
+  let url,label;
+  if(tipo==='semana'){
+    url=WH+'?semana='+semSel+'&bp='+bp;label='semana '+semSel;
+  } else {
+    url=WH+'?modo='+tipo+'&bp='+bp;
+    label=tipo==='solo2026'?'acumulado 2026':'acumulado 2025 vs 2026';
+  }
+  setStatus('stHosp','loading','Enviando '+nombre+' — '+label+' (~35s)...');
+  try{
+    const t0=Date.now(),r=await fetch(url);
+    const el=((Date.now()-t0)/1000).toFixed(1);
+    if(r.ok)setStatus('stHosp','ok','Listo en '+el+'s — '+nombre+' ('+label+') enviado.');
+    else{const et=await r.text();setStatus('stHosp','err','Error '+r.status+' — '+nombre+': '+et.slice(0,120));}
+  }catch(e){setStatus('stHosp','err','Error: '+e.message);}
+  btn.disabled=false;btn.textContent=origTxt;
+}
+
+async function enviarReporte(modo,bp){
+  const btns=document.querySelectorAll('.rep-btn');btns.forEach(b=>b.disabled=true);
+  const label=modo==='solo2026'?'Solo 2026 a la fecha':'2025 vs 2026 a la fecha';
+  setStatus('stRep','loading','Generando: '+label+' (~40s)...');
+  const url=bp?WH+'?modo='+modo+'&bp='+bp:WH+'?modo='+modo;
+  try{
+    const t0=Date.now(),r=await fetch(url);
+    const el=((Date.now()-t0)/1000).toFixed(1);
+    if(r.ok)setStatus('stRep','ok','Reporte "'+label+'" enviado en '+el+'s.');
+    else{const et=await r.text();setStatus('stRep','err','Error '+r.status+': '+et.slice(0,150));}
+  }catch(e){setStatus('stRep','err','Error: '+e.message);}
+  btns.forEach(b=>b.disabled=false);
+}
+
+initCal();
+initHosp();
+</script>
+</body>
+</html>
